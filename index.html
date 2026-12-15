@@ -1,32 +1,85 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hybrid Cloud Deployment System</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eef2f7;
-            text-align: center;
-            padding: 100px 20px;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            max-width: 650px;
-            margin: auto;
-            box-shadow: 0 4px 15px #ccc;
-        }
-        h1 { color: #1769aa; }
-        p { color: #444; font-size: 18px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hybrid Cloud | Deployment Console</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--muted:#9aa8c2;--text:#f4f7ff;--blue:#65a7ff;--green:#39dba0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#1c3158 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #27334c}
+.logo{font-size:20px;font-weight:800;letter-spacing:.5px}.logo span{color:var(--blue)}
+.pill{border:1px solid #285b4c;color:var(--green);padding:8px 13px;border-radius:30px;font-size:12px}
+main{max-width:1100px;margin:55px auto;padding:0 24px}
+.eyebrow{color:var(--blue);font-size:12px;letter-spacing:3px;font-weight:700}
+h1{font-size:clamp(34px,6vw,58px);margin:15px 0;line-height:1.08}
+.sub{color:var(--muted);font-size:16px;line-height:1.7;max-width:650px}
+.status{margin:32px 0;padding:22px 25px;background:var(--panel);border:1px solid #293650;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.status small{color:var(--muted);display:block;margin-bottom:7px}.status strong{font-size:20px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:9px;box-shadow:0 0 12px var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:20px}
+.card{background:linear-gradient(145deg,#19243d,#121a2d);border:1px solid #293650;border-radius:17px;padding:25px}
+.icon{font-size:28px}.card h2{font-size:20px;margin:17px 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.6;min-height:45px}
+a.btn{display:inline-block;text-decoration:none;background:#347de0;color:white;padding:11px 16px;border-radius:9px;font-size:13px;font-weight:700;margin-top:12px}
+a.btn:hover{background:#5597f5}.secondary{background:#263653!important}
+.section-title{margin-top:48px;font-size:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.step{padding:18px;border:1px solid #293650;border-radius:12px;color:var(--muted);font-size:14px}
+.step b{color:var(--text);display:block;margin-bottom:8px}
+footer{padding:30px;text-align:center;color:#71809d;font-size:12px;margin-top:55px;border-top:1px solid #27334c}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>Hybrid Cloud Deployment System</h1>
-        <p>Welcome to my cloud deployment project!</p>
-        <p>Application Status: Updated Through Jenkins CI/CD</p>
-        <p>Powered by Docker and Jenkins CI/CD</p>
-    </div>
+<header>
+  <div class="logo">HYBRID<span>CLOUD</span></div>
+  <div class="pill">● DEPLOYMENT CONSOLE</div>
+</header>
+<main>
+  <div class="eyebrow">CLOUD INFRASTRUCTURE PLATFORM</div>
+  <h1>One application.<br>Multiple clouds.</h1>
+  <p class="sub">A centralized deployment console demonstrating containerized application delivery across private infrastructure and Amazon Web Services, powered by Docker, Kubernetes and Jenkins CI/CD.</p>
+
+  <section class="status">
+    <div><small>CURRENT DEPLOYMENT</small><strong id="environment">Detecting environment...</strong></div>
+    <div><small>APPLICATION HEALTH</small><strong><span class="dot"></span>Online</strong></div>
+    <div><small>APPLICATION VERSION</small><strong>Version 2.0</strong></div>
+  </section>
+
+  <div class="eyebrow">AVAILABLE ENVIRONMENTS</div>
+  <section class="grid">
+    <article class="card">
+      <div class="icon">🖥️</div><h2>Private Cloud</h2>
+      <p>Locally hosted application running in Docker and managed by Kubernetes (k3s).</p>
+      <a class="btn" href="http://127.0.0.1:8081" target="_blank">Open Private Deployment ↗</a>
+    </article>
+    <article class="card">
+      <div class="icon">☁️</div><h2>AWS EC2</h2>
+      <p>Public cloud deployment running in a Docker container on an Amazon EC2 instance.</p>
+      <a class="btn" href="http://16.176.96.235" target="_blank">Open AWS Deployment ↗</a>
+    </article>
+    <article class="card">
+      <div class="icon">⚡</div><h2>AWS Lambda</h2>
+      <p>Serverless deployment target planned for the next stage of the hybrid cloud pipeline.</p>
+      <a class="btn secondary" href="#roadmap">View Project Roadmap ↓</a>
+    </article>
+  </section>
+
+  <h2 class="section-title" id="roadmap">Deployment workflow</h2>
+  <section class="steps">
+    <div class="step"><b>01 · Source</b>Code stored and versioned in GitHub.</div>
+    <div class="step"><b>02 · Automation</b>Jenkins executes the CI/CD pipeline.</div>
+    <div class="step"><b>03 · Packaging</b>Docker builds a portable application image.</div>
+    <div class="step"><b>04 · Delivery</b>Deploy to private Kubernetes or public AWS.</div>
+  </section>
+</main>
+<footer>HYBRID CLOUD DEPLOYMENT SYSTEM · Built with Docker, Kubernetes, Jenkins & AWS</footer>
+<script>
+const host=window.location.hostname;
+document.getElementById("environment").textContent =
+  host==="16.176.96.235" ? "Public Cloud · AWS EC2" :
+  (host==="localhost" || host==="127.0.0.1") ? "Private Cloud · Local VM" :
+  "Hybrid Cloud · "+host;
+</script>
 </body>
 </html>
